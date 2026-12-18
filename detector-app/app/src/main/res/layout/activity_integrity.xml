@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Integrity / Pay attestation (in-app backend)"
+        android:textStyle="bold" android:textColor="#000000" android:padding="8dp"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <EditText android:id="@+id/amount" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:hint="amount" android:text="4500"
+            android:inputType="number" android:textColor="#000000"/>
+        <EditText android:id="@+id/payee" android:layout_width="0dp" android:layout_weight="2"
+            android:layout_height="wrap_content" android:hint="payee" android:text="acc:40817-new"
+            android:textColor="#000000"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <CheckBox android:id="@+id/cbMeasure" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:checked="true"
+            android:textSize="11sp" android:text="Code measure"/>
+        <CheckBox android:id="@+id/cbAttest" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:checked="true"
+            android:textSize="11sp" android:text="HW attest"/>
+        <CheckBox android:id="@+id/cbLocal" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:checked="true"
+            android:textSize="11sp" android:text="Self-checks"/>
+        <CheckBox android:id="@+id/cbTamper" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:checked="false"
+            android:textSize="11sp" android:text="Sim tamper"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="4dp">
+        <Button android:id="@+id/btnPay" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="PAY (full attest)"/>
+        <Button android:id="@+id/btnIterable" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="ITERABLE (self-check loop)"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="6dp"
+        android:fontFamily="monospace" android:textSize="12sp" android:textColor="#000000"
+        android:text="idle"/>
+
+    <WebView android:id="@+id/wire" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

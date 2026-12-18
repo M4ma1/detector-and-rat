@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- See which apps are installed, to inspect installer source / permissions / hashes.
+         On a real banking app this needs a Play Console declaration; fine for a test build. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission"/>
+
+    <!-- Localhost socket probe for the Frida control port (no real network use) -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Install-time, no user prompt -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_RECORDING"/>
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE"/>
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS"/>
+
+    <!-- Optional runtime prompt: compare TelephonyCallback with AudioManager -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+
+    <!-- Usage access (granted by the user in Settings, special access) -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions"/>
+
+    <application
+        android:allowBackup="true"
+        android:label="Fraud Detector Demo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Detector">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".IntegrityActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".HashBenchActivity"
+            android:exported="false"/>
+    </application>
+</manifest>

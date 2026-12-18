@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="APK hash benchmark (cert + classes.dex, MD5/SHA-1/SHA-256/SHA-512)"
+        android:textStyle="bold" android:textColor="#000000" android:padding="8dp"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="4dp">
+        <Button android:id="@+id/btnRun" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="Run benchmark"/>
+        <Button android:id="@+id/btnDetail" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="Show per-app timing"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="6dp"
+        android:fontFamily="monospace" android:textSize="12sp" android:textColor="#000000"
+        android:text="idle — tap Run benchmark"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <TextView android:id="@+id/out"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textSize="10sp"
+            android:padding="8dp"
+            android:textColor="#000000"
+            android:textIsSelectable="true"
+            android:text=""/>
+    </ScrollView>
+</LinearLayout>

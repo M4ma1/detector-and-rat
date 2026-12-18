@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RAT Simulator (test)</string>
+    <string name="a11y_desc">TEST tool. Demonstrates accessibility gesture injection for anti-fraud detection research. Does not read your screen content or data.</string>
+</resources>
