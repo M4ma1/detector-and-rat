@@ -78,6 +78,4 @@ each enabled by hand.
   native; the backend checks signature + nonce-binding + hardware flag rather
   than validating the full attestation chain to the Google root. Both are the
   production-grade versions to swap in.
-- iOS checks live in a separate Swift project.
-- Could not compile in the writing environment (Linux VM, no Android SDK), so
-  expect the odd fix on first Gradle sync.
+
